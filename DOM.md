@@ -1,24 +1,32 @@
 ## 1. DOM la gì?
-- DOM (Document Object Model) là trừu tượng hoá cấu trúc HTML của một trang. DOM chứa các phần tử HTML và xây dựng chúng thành một cấu truc cây mà mỗi node của cây là một phần tử HTML. 
-- DOM quản lý mỗi quan hệ cha con giữa các node đồng thời cung cấp các phương thức giúp ta duyệt và thao tác trên các node như thêm node, xoá node, chỉnh sữa node.
+- DOM (Document Object Model) là một trừu tượng của một văn bản có cấu trúc. Đối với Web developer thì cấu trúc văn bản này là HTML và `DOM` là cách gọi đơn giản của `DOM`. Mỗi phần tử trong HTML trở thành nodes trong `DOM`. 
+- DOM quản lý mỗi quan hệ cha con giữa các node đồng thời cung cấp các phương thức giúp duyệt và thay đổi trên các node như thêm node, xoá node, chỉnh sữa node ( `getElementById`, `removeChild` ).
+
 
 ![DOM](https://cdn-images-1.medium.com/max/1000/1*iQJGevtT_eOyKI81bf-FkQ.png)
 
 ## 2. Đặt vấn đề.
-- Chúng ta sử dụng JS để quản lý DOM ( bạn có thể sử dụng Jquery hoặc JS thuần để thao tác trên DOM ). Tuy nhiên, nó có xu hướng kém hiệu quả vì DOM được xây dựng với mục đích hiện thị giao diện tĩnh. Khi DOM cập nhật, thì nó phải cập nhật lại Node cũng như vẽ lại trang với các CSS tương ứng.
-- Với sự phát triển Single Page Apps(SPAs), các thành phần của trang càng có trách nhiệm lắng nghe các cập nhật và hiển thị các cập nhật lên giao diện cho người dùng. Số lượng các thành phần càng lớn thì việc cập nhật lại càng lớn. Đây là lý do quản lý DOM trực tiếp thiếu hiệu quả.
+
+![http://mateoclarke.com/public/images/browser-rendering.png]
+
+Bên trên là quá trình hiển thị một trang lên trình duyệt. HTML được chuyển qua DOM tree kết hợp cùng với CSSDOM để tạo ra `Render Tree` sau đó sẽ được Layout (reflow) và Paint để hiển thị lên trình duyệt. 
+
+Khi một phần tử trong thay đổi nó có thể làm cả quá trình này bắt đầu lại tự đầu chính là việc render lại toàn bộ trang. Chính vấn đề này gây ra chậm cho DOM.
 
 ## 3. Cập nhật trạng thái cho một Node.
-Có một vài cách cập nhật để Components biết khi nào một cập nhật xảy ra và có cần phải cập nhật lại giao diện cho người dùng hay không: 
- + Dirty Checking (slow): Kiểm tra tất cả các Nodes để xem dữ liệu có thay đổi hay không và lặp lại sau một khoảng thời gian. Điều này không hiệu quả vì nó phải yêu cầu di chuyển qua tất cả các Node để đảm bảo dữ liệu luôn được cập nhật. Việc duyệt này sẽ chậm dần khi cây DOM nó lớn dần.
- + Observable (fast): Components tự chịu trách nhiệm lắng nghe sự kiện khi cập nhật diễn ra. Vì dữ liệu được lưu thành các State, nên components đơn giản là lắng nghe sự kiện trên trạng thía và nếu có cập nhật thì chính compnents thay đổi lại trên giao diện người dùng.
+Có vài cách để biết được node đó cập nhật hay không: 
+
+ + Dirty Checking (slow): Kiểm tra từng các Nodes ở trong `DOM Tree` để xem dữ liệu có thay đổi hay không và lặp lại sau một khoảng thời gian. Điều này không hiệu quả mặc dù DOM được xây dựng theo dạng tree giúp cho việc duyệt sẽ dễ dàng hơn nhưng không có nghĩa là nhanh hơn. Quá trình này sẽ kéo dài nếu cây `DOM Tree` trở nên lớn hơn với các trang web dạng `SINGLE PAGE`.
+
+ + Observable (fast): `DOM tree` được chia ra làm các component. Mỗi component sẽ tự quản lý trạng thái của mình và tự chịu trách nhiệm lắng nghe sự kiện. Khi sự khi xảy ra các component sẽ biết và tự thay đổi và hiển thị lại trên giao diện người dùng mà không ảnh hưởng tới các component khác.
 
 ## 4. Cách mà DOM hiển thị:
+
 Bên dưới là 1 list các phần tử. Các phần tử bên trong list có thể nhận cập nhật.
 
 ![](https://cdn-images-1.medium.com/max/800/1*-OjuFR7p1DruS_tBljGoHA.png)
 
-Nếu 1 phần tử được cập nhật thì DOM sẽ được hiển thị lại toàn bộ danh sách. Điều này gây ra sự kém hiệu quả.
+Nếu 1 phần tử được cập nhật thì DOM sẽ được hiển thị lại toàn bộ danh sách nó gây ra sự kém hiệu quả.
 
 ![](https://cdn-images-1.medium.com/max/800/1*pwRiKEtl93aLt74kcqGm9A.png)
 
