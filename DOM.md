@@ -7,7 +7,7 @@
 
 ## 2. Đặt vấn đề.
 
-![http://mateoclarke.com/public/images/browser-rendering.png]
+![](http://mateoclarke.com/public/images/browser-rendering.png)
 
 Bên trên là quá trình hiển thị một trang lên trình duyệt. HTML được chuyển qua DOM tree kết hợp cùng với CSSDOM để tạo ra `Render Tree` sau đó sẽ được Layout (reflow) và Paint để hiển thị lên trình duyệt. 
 
