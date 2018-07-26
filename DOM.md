@@ -10,13 +10,12 @@
 ![](http://mateoclarke.com/public/images/browser-rendering.png)
 
 Bên trên là quá trình hiển thị một trang lên trình duyệt:
-- Đầu tiên  HTML và CSS sẽ lần lượt được chuyển đổi thành `DOM Tree` và 'CSSOM Tree`.
-- Sau đó  `DOM Tree` và 'CSSOM Tree` sẽ được mapping nhau để tạo nên `Render Tree`.
-- Sau khi có được `Render Tree` trình duyệt sẽ thực hiện quá trình Layout(reflow) tính toán vị trí hiển thị của các element trong `Render Tree`.
-- Cuối cùng là quá trình Pain giúp các element này hiển thị giao diện lên trình duyêt.
+- Đầu tiên  HTML và CSS sẽ lần lượt được chuyển đổi thành `DOM Tree` và `CSSOM Tree`.
+- Sau đó  `DOM Tree` và `CSSOM Tree` sẽ được mapping nhau để tạo nên `Render Tree`.
+- Sau khi có được `Render Tree` trình duyệt sẽ thực hiện quá trình `Layout(reflow)` tính toán vị trí hiển thị của các element trong `Render Tree`.
+- Cuối cùng là quá trình `Pain` giúp các element này hiển thị giao diện lên trình duyêt.
 
-Điều làm quá trình kém hiểu quả ở đây là bất cứ khi nào DOM thay đổi thì trình duyệt cần phải tính toán lại CSS, thực hiện Layout rồi repain lại trang web. Nó sẽ chiếm một khoảng thời gian nhất đinh.
-
+Điều làm quá trình kém hiểu quả ở đây là bất cứ khi nào DOM thay đổi thì trình duyệt cần phải tính toán lại CSS, thực hiện `Layout` rồi `repain` lại trang web.
 
 ## 3. Ví dụ
 
