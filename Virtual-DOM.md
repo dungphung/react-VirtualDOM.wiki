@@ -10,6 +10,6 @@ React sẽ lưu lại trạng thái virtual ngay trước khi áp dụng bất c
 
 ![](https://cdn-images-1.medium.com/max/2000/1*jTi1Isg_T_N7LmAioCNzVg.png)
 
-Khi cập nhật được đưa tới cho Virtual Dom, React sẽ thực hiện qúa trình gọi là Reconciliation - sử dụng thuật toán 'Diffing' để so sánh sánh đối chiếu sự thay đổi để biết cập nhật diễn ra ở phần tử nào. Sau đó React chỉ cập nhật lại đúng phần tử đã thay đổi, những phần còn lại sẽ được giữ nguyên như vậy.
+Khi cập nhật được đưa tới cho Virtual Dom, React sẽ thực hiện qúa trình gọi là [Reconciliation](https://reactjs.org/docs/reconciliation.html) - sử dụng thuật toán 'Diffing' để so sánh sánh đối chiếu sự thay đổi để biết cập nhật diễn ra ở phần tử nào. Sau đó React chỉ cập nhật lại đúng phần tử đã thay đổi, những phần còn lại sẽ được giữ nguyên như vậy.
 
 ![](https://cdn-images-1.medium.com/max/800/1*zx3fkmfL4UzlcGYIfyjMGA.png)
