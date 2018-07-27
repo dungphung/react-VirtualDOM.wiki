@@ -15,3 +15,5 @@ Khi cập nhật được đưa tới cho `Virtual Dom`, `React` sẽ thực hi�
 
 ## 3. Nguồn: 
 - [Virtual Dom](https://reactjs.org/docs/faq-internals.html)
+- https://stackoverflow.com/questions/21109361/why-is-reacts-concept-of-virtual-dom-said-to-be-more-performant-than-dirty-mode
+- 
